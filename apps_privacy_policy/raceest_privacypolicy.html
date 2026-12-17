@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RaceEst: 3D Car Racing — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light; --bg: #f4f7fb; --panel: #fff; --ink: #17283b; --muted: #506174; --accent: #145a8d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Arial, sans-serif; }
+    main { max-width: 900px; margin: auto; padding: 32px 20px 56px; }
+    h1, h2 { color: var(--accent); line-height: 1.25; }
+    section { background: var(--panel); border: 1px solid #d5e0ea; border-radius: 10px; padding: 18px 22px; margin: 16px 0; }
+    .notice { border-left: 5px solid #dc8a18; background: #fff8e9; padding: 14px 18px; }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { border: 1px solid #d5e0ea; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #eef4f9; }
+    a { color: var(--accent); }
+    code { overflow-wrap: anywhere; background: #eef4f9; padding: 1px 5px; border-radius: 4px; }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p><strong>Game:</strong> RaceEst: 3D Car Racing<br>
+     <strong>Package name:</strong> <code>com.robosimunomy.raceest</code><br>
+     <strong>Publisher / data controller:</strong> ROBOSIMUNOMY<br>
+     <strong>Effective date:</strong> 2026-12-16<br>
+     <strong>Last reviewed:</strong> 2026-12-16<br>
+     <strong>Hosted at:</strong> https://robosimunomy.github.io/apps_privacy_policy/raceest_privacypolicy.html</p>
+
+  <p class="notice"><strong>Status (2026-12-16): ready to publish.</strong> The publisher contact
+     block and the effective date are filled in. This policy was written against the SDK versions and
+     code paths actually present in the project on the review date. It has not been reviewed by a
+     lawyer.</p>
+
+  <section>
+    <h2>1. Summary</h2>
+    <p>RaceEst is a single-player, offline racing game. It has <strong>no account system and no
+       publisher-operated server</strong>: your progress is stored on your own device.</p>
+    <p>The game <strong>does</strong> contain third-party advertising. Because of that, advertising
+       SDKs process certain device and advertising information on your device and send it to Google
+       and Unity in order to serve, measure and secure ads. This policy explains exactly that.</p>
+  </section>
+
+  <section>
+    <h2>2. Information the game stores on your device</h2>
+    <p>All game progress is written to Unity <code>PlayerPrefs</code> on your device only. It is
+       never uploaded by the game itself.</p>
+    <table>
+      <tr><th>Stored item</th><th>Purpose</th></tr>
+      <tr><td>Coin balance (wallet) and lifetime coin total</td><td>Game economy</td></tr>
+      <tr><td>Best score, best distance, records per track</td><td>Leaderboard / progression</td></tr>
+      <tr><td>Owned cars and owned tracks</td><td>Progression</td></tr>
+      <tr><td>Selected car and selected track</td><td>Resume where you left off</td></tr>
+      <tr><td>Race statistics (checkpoints, finishes)</td><td>Progression</td></tr>
+      <tr><td>Music / SFX / master volume, UI scale, steering and speed settings</td><td>Your preferences</td></tr>
+      <tr><td>Daily reward state</td><td>Prevents claiming the same daily reward twice</td></tr>
+      <tr><td>Ad consent state</td><td>Remembers whether you answered the advertising consent form</td></tr>
+      <tr><td>Save schema version</td><td>Migrates older saves forward</td></tr>
+    </table>
+    <p><strong>Storage keys used:</strong> <code>CRP_SaveData_v1</code> (primary versioned JSON blob)
+       plus the legacy keys <code>BankBalance</code>, <code>myCarNo</code>, <code>CarStatus01</code>,
+       <code>CarStatus02</code>, <code>CarStatus03</code>.</p>
+    <p><strong>Where it lives:</strong> on your device only. It is removed if you clear the app's
+       storage or uninstall the game.</p>
+    <p><strong>Resetting your progress:</strong> Settings → <strong>RESET</strong> clears the wallet,
+       car and track ownership (Car 1 and Drift Track remain free), records and daily-reward state.
+       Clearing it does not delete data already held by an advertising provider.</p>
+  </section>
+
+  <section>
+    <h2>3. Advertising and third-party services</h2>
+    <p>The shipping build contains the following advertising components:</p>
+    <table>
+      <tr><th>Component</th><th>Version in this build</th><th>Role</th></tr>
+      <tr><td>Google Mobile Ads SDK (AdMob)</td><td>play-services-ads 25.5.0 (Google Mobile Ads Unity Plugin 11.6.0)</td><td>Central ad request system</td></tr>
+      <tr><td>Google User Messaging Platform (UMP)</td><td>4.0.0</td><td>Consent collection and privacy options</td></tr>
+      <tr><td>Unity Ads SDK</td><td>4.21.0, reached <strong>only</strong> through the AdMob mediation adapter</td><td>Mediated ad network</td></tr>
+      <tr><td>Unity Ads AdMob mediation adapter</td><td><code>com.google.ads.mediation:unity</code> 4.21.0.0</td><td>Bidding mediation</td></tr>
+    </table>
+    <p>AdMob is the only ad request system in the game. Unity Ads is never initialised directly by
+       the game; it is reached through Google's official mediation adapter.</p>
+
+    <h3>Information advertising SDKs may process</h3>
+    <p>Depending on your region, consent choices and the ads that are shown, these SDKs may process:</p>
+    <ul>
+      <li><strong>Advertising ID</strong> (Google Advertising ID / AAID) and other device or
+          advertising identifiers where the platform allows</li>
+      <li><strong>IP address</strong>, from which approximate region or city may be derived</li>
+      <li><strong>Device and system information</strong> — device model, operating system version,
+          language, screen metrics, carrier</li>
+      <li><strong>Application information</strong> — package name, app version</li>
+      <li><strong>Ad events</strong> — impressions, clicks, whether an ad was watched to the end,
+          video completion, reward fulfilment</li>
+      <li><strong>Diagnostic and security data</strong> — SDK version, error and crash signals,
+          fraud-prevention and invalid-traffic signals</li>
+      <li><strong>Approximate (coarse) location</strong> derived from IP address. The game does not
+          request or use precise GPS location, and the location permission is not requested.</li>
+    </ul>
+    <p>Google and Unity process this information under their own privacy policies and terms:</p>
+    <ul>
+      <li>Google Privacy &amp; Terms: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+      <li>Unity Privacy Policy: <a href="https://unity.com/legal/engineering-privacy-policy">unity.com/legal/engineering-privacy-policy</a></li>
+    </ul>
+    <p>The publisher does not receive raw device identifiers from these SDKs and does not build
+       advertising profiles itself.</p>
+
+    <h3>Other installed packages</h3>
+    <p><code>com.unity.purchasing</code> (4.15.0) and <code>com.unity.analytics</code> (3.8.2) are
+       present in the project's package manifest. <strong>The game code contains no in-app purchase
+       flow and no analytics event calls</strong>, and neither service is initialised by the game.
+       If either becomes active in a later release, this policy will be updated before that release
+       ships.</p>
+  </section>
+
+  <section>
+    <h2>4. Why this information is used</h2>
+    <ul>
+      <li><strong>Local save data</strong> — to resume your progress and remember your settings.</li>
+      <li><strong>Advertising data</strong> — to request and serve ads, cap how often the same ad is
+          shown, measure whether an ad was actually watched before a reward is paid, report to the
+          ad network, prevent fraud and invalid traffic, and comply with legal requirements.</li>
+      <li><strong>Consent records</strong> — to remember the choice you made in the consent form and
+          to show ads that are permitted in your region.</li>
+    </ul>
+    <p>The publisher does not use your local save data to identify you, and does not sell personal
+       information.</p>
+  </section>
+
+  <section>
+    <h2>5. Consent, your choices and privacy options</h2>
+    <h3>Where consent applies (EEA, UK and Switzerland)</h3>
+    <p>Before any advertising request is made, the game asks Google's User Messaging Platform (UMP)
+       whether a consent form is required for your region. If it is, the form is shown. Advertising
+       is not requested until the SDK reports that ads may be requested.</p>
+    <h3>Changing your choice later</h3>
+    <p>Open <strong>Settings → PRIVACY &amp; AD CHOICES</strong> at any time. This reopens the
+       privacy options form so you can withdraw or change your consent for personalised advertising.</p>
+    <h3>Other controls</h3>
+    <ul>
+      <li><strong>Android settings → Ads</strong> — reset or opt out of the Advertising ID.</li>
+      <li><strong>Google Play → Delete account / Manage your data</strong> where offered.</li>
+      <li><strong>Google's "My Ad Center"</strong> and <strong>Unity's ad settings</strong> control
+          personalised ads from those companies.</li>
+      <li><strong>Turning ads off entirely:</strong> the game does not currently expose an in-game
+          "remove ads" switch. The only supported way to stop ad requests is to deny consent where a
+          consent form is offered, or to play offline.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Children</h2>
+    <p>The game is intended for a general audience. The publisher has <strong>not</strong> declared
+       the app as child-directed in AdMob, and <code>TagForUnderAgeOfConsent</code> is set to
+       <code>false</code>.</p>
+    <p>If you believe a child has provided personal information through a third-party advertising
+       SDK, contact the publisher using the details below and we will work with the relevant provider
+       to remove it.</p>
+    <p>Parents who want to prevent any advertising activity can disable network access for the app,
+       or remove the app.</p>
+  </section>
+
+  <section>
+    <h2>7. Data retention</h2>
+    <ul>
+      <li><strong>Local save data</strong> stays on your device until you reset it, clear the app
+          storage, or uninstall the game.</li>
+      <li><strong>Advertising data</strong> is retained by Google and Unity according to their own
+          retention schedules. The publisher does not control that retention and does not hold a copy
+          of it.</li>
+      <li><strong>Consent state</strong> is stored locally and cleared with the rest of the save data.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Security</h2>
+    <p>Game progress is stored in plain text in <code>PlayerPrefs</code> on your device. It is not
+       cryptographically signed, so on a rooted or developer device it can be edited. It contains no
+       credentials, no personal details and no payment information.</p>
+  </section>
+
+  <section>
+    <h2>9. Changes to this policy</h2>
+    <p>This policy will be updated when the advertising SDK set, the data collected, or the publisher
+       details change. The effective date at the top will be revised at the same time.</p>
+  </section>
+
+  <section>
+    <h2>10. Contact</h2>
+    <p><strong>Publisher:</strong> ROBOSIMUNOMY<br>
+       <strong>Support / privacy contact:</strong> robosimunomy@gmail.com (primary) ·
+       abubakkar.emon11@gmail.com (alternate)<br>
+       <strong>Website:</strong> https://robosimunomy.github.io</p>
+    <p>Requests about data held by an advertising provider should be sent to that provider directly —
+       see the links in section 3.</p>
+  </section>
+
+  <section>
+    <h2>11. Verification note</h2>
+    <p>This policy was written against the SDK versions and the code paths actually present in the
+       project on 2026-12-14, and re-verified against the shipped release build on 2026-12-16: the
+       final APK still contains Google Mobile Ads, the AdMob/Unity Ads mediation adapters, the UMP
+       consent SDK and the Unity IAP package, and the merged manifest still requests no permission
+       beyond internet/network-state, advertising identifiers, billing, wake lock and
+       foreground service. It has <strong>not</strong> been reviewed by a lawyer.</p>
+  </section>
+</main>
+</body>
+</html>
