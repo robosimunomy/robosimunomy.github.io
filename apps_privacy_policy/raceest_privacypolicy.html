@@ -27,13 +27,14 @@
      <strong>Package name:</strong> <code>com.robosimunomy.raceest</code><br>
      <strong>Publisher / data controller:</strong> ROBOSIMUNOMY<br>
      <strong>Effective date:</strong> 2026-12-16<br>
-     <strong>Last reviewed:</strong> 2026-12-16<br>
+     <strong>Last reviewed:</strong> 2026-12-24 (version 2.0.0 — added "MY MUSIC")<br>
      <strong>Hosted at:</strong> https://robosimunomy.github.io/apps_privacy_policy/raceest_privacypolicy.html</p>
 
-  <p class="notice"><strong>Status (2026-12-16): ready to publish.</strong> The publisher contact
-     block and the effective date are filled in. This policy was written against the SDK versions and
-     code paths actually present in the project on the review date. It has not been reviewed by a
-     lawyer.</p>
+  <p class="notice"><strong>Status (2026-12-24): updated for version 2.0.0 and ready to re-publish.</strong>
+     The publisher contact block and the effective date are filled in. This policy was written against
+     the SDK versions and code paths actually present in the project on the review date. Version 2.0.0
+     adds the optional <strong>MY MUSIC</strong> feature (a file you pick yourself — see section 2);
+     it reads that file locally and never uploads it. It has not been reviewed by a lawyer.</p>
 
   <section>
     <h2>1. Summary</h2>
@@ -59,12 +60,36 @@
       <tr><td>Daily reward state</td><td>Prevents claiming the same daily reward twice</td></tr>
       <tr><td>Ad consent state</td><td>Remembers whether you answered the advertising consent form</td></tr>
       <tr><td>Save schema version</td><td>Migrates older saves forward</td></tr>
+      <tr><td>Path and file name of an audio/video file <strong>you chose</strong> for MY MUSIC</td>
+          <td>Plays your own music (see below)</td></tr>
     </table>
     <p><strong>Storage keys used:</strong> <code>CRP_SaveData_v1</code> (primary versioned JSON blob)
        plus the legacy keys <code>BankBalance</code>, <code>myCarNo</code>, <code>CarStatus01</code>,
        <code>CarStatus02</code>, <code>CarStatus03</code>.</p>
     <p><strong>Where it lives:</strong> on your device only. It is removed if you clear the app's
        storage or uninstall the game.</p>
+
+    <h3>Files you choose for "MY MUSIC" (added in version 2.0.0)</h3>
+    <p>Version 2 lets you pick one of <strong>your own</strong> audio or video files and use it as the
+       game's soundtrack. The game handles that file like this:</p>
+    <ul>
+      <li>The <strong>Android system file picker</strong> opens. The game never browses your files by
+          itself and never asks for storage permission — you choose the file, and only that file.</li>
+      <li>The chosen file is <strong>copied into the game's private storage</strong> so it keeps playing
+          after the app is closed or updated. It is read <strong>locally on your device</strong> to play
+          the music.</li>
+      <li><strong>It is never uploaded, never sent to the publisher, and never sent to any advertising
+          or analytics provider.</strong> No advertising SDK has access to it.</li>
+      <li>If the file is a <strong>video</strong>, only its <strong>sound</strong> plays — no picture is
+          shown.</li>
+      <li>The file stays on your device until you pick a different one or clear the app's data /
+          uninstall the game. Clearing the app's data removes it and the game falls back to its
+          built-in music.</li>
+    </ul>
+    <p>Because the picker uses Android's <em>Storage Access Framework</em>
+       (<code>ACTION_OPEN_DOCUMENT</code>), <strong>no storage permission is requested</strong>: the
+       system picker does the browsing and grants access only to the single file you select, just long
+       enough for the game to copy it.</p>
     <p><strong>Resetting your progress:</strong> Settings → <strong>RESET</strong> clears the wallet,
        car and track ownership (Car 1 and Drift Track remain free), records and daily-reward state.
        Clearing it does not delete data already held by an advertising provider.</p>
@@ -167,6 +192,9 @@
     <ul>
       <li><strong>Local save data</strong> stays on your device until you reset it, clear the app
           storage, or uninstall the game.</li>
+      <li><strong>A file you chose for MY MUSIC</strong> is kept in the game's private storage until you
+          pick a different file or clear the app's data / uninstall the game. It is never copied
+          anywhere else.</li>
       <li><strong>Advertising data</strong> is retained by Google and Unity according to their own
           retention schedules. The publisher does not control that retention and does not hold a copy
           of it.</li>
@@ -185,6 +213,10 @@
     <h2>9. Changes to this policy</h2>
     <p>This policy will be updated when the advertising SDK set, the data collected, or the publisher
        details change. The effective date at the top will be revised at the same time.</p>
+    <p><strong>Revision history:</strong> 2026-12-16 — first published policy (version 1.0.0).
+       2026-12-24 — added the <strong>MY MUSIC</strong> feature description (version 2.0.0): a local,
+       user-chosen audio/video file that is read on the device and never uploaded; the effective date
+       is unchanged.</p>
   </section>
 
   <section>
