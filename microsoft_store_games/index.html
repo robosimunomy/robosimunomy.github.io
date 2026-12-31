@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RaceEst: 3D Car Racing — Official Game Site</title>
+<meta name="description" content="RaceEst: 3D Car Racing — a fast arcade racer with a full garage, car upgrades, drift &amp; sprint tracks, coins, daily rewards and your own music. Premium ad-free Windows edition on the Microsoft Store.">
+<style>
+  :root{
+    --bg:#f4f7fb; --panel:#ffffff; --panel2:#eef4f9; --ink:#17283b; --muted:#506174;
+    --accent:#e85d04; --accent2:#c2410c; --line:#d5e0ea; --ok:#1a7f37;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+  a{color:var(--accent2)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1040px;margin:auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  nav{display:flex;align-items:center;gap:18px;max-width:1040px;margin:auto;padding:12px 20px;flex-wrap:wrap}
+  nav .brand{font-weight:700;font-size:1.1rem;color:#17283b;text-decoration:none;letter-spacing:.5px}
+  nav .brand span{color:var(--accent)}
+  nav a.link{color:var(--muted);text-decoration:none;font-size:.93rem}
+  nav a.link:hover{color:var(--accent2)}
+
+  .hero{position:relative;min-height:420px;display:flex;align-items:center;background:#fff;border-bottom:1px solid var(--line)}
+  .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.85) 45%,rgba(255,255,255,.25) 100%)}
+  .hero .inner{position:relative;padding:56px 20px;max-width:1040px;margin:auto;width:100%}
+  .hero h1{margin:.2em 0 .1em;font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;color:#17283b}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.tag{font-size:1.12rem;color:#3d4f63;max-width:640px;margin:.4em 0 1.2em}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.98rem;border:1px solid transparent}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#f59e0b);color:#fff}
+  .btn.ghost{border-color:#b9c7d6;color:#2b3a4d;background:#fff}
+  .btn small{display:block;font-weight:400;font-size:.75rem;opacity:.85}
+
+  section{padding:46px 0}
+  section h2{font-size:1.7rem;margin:0 0 .6em;color:#17283b}
+  section h2::after{content:"";display:block;width:56px;height:4px;background:var(--accent);border-radius:2px;margin-top:10px}
+  .lead{color:var(--muted);max-width:760px}
+  .lead strong{color:#17283b}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card h3{margin:.2em 0 .4em;font-size:1.02rem;color:var(--accent2)}
+  .card p,.card li{color:var(--muted);font-size:.94rem}
+  .card ul{margin:.3em 0 0;padding-left:18px}
+
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:24px}
+  .shots figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .shots img{width:100%;height:auto}
+  .shots figcaption{padding:8px 12px;font-size:.83rem;color:var(--muted)}
+
+  .editions{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+  .edition{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .edition.hi{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .edition .pill{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:#eef4f9;color:var(--accent2);margin-bottom:10px}
+  .edition.hi .pill{background:var(--accent);color:#fff}
+  .edition h3{margin:.1em 0 .3em;font-size:1.25rem;color:#17283b}
+  .edition .price{font-size:1.5rem;font-weight:700;color:var(--accent2);margin:.2em 0 .5em}
+  .edition ul{padding-left:18px;color:var(--muted);font-size:.94rem;margin:.4em 0 1em}
+  .edition ul strong{color:#17283b}
+
+  table{border-collapse:collapse;width:100%;font-size:.94rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;color:var(--muted)}
+  th{background:var(--panel2);color:#17283b;font-size:.9rem}
+  td strong{color:#17283b}
+
+  .privacy{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 26px 10px;margin-top:24px}
+  .privacy h3{color:var(--accent2);margin:1.6em 0 .4em;font-size:1.08rem}
+  .privacy h3:first-of-type{margin-top:.4em}
+  .privacy p,.privacy li{color:var(--muted);font-size:.95rem}
+  .privacy strong{color:#17283b}
+  .privacy ul{padding-left:20px}
+  .notice{border-left:4px solid var(--accent);background:#fff4e8;padding:12px 16px;border-radius:0 8px 8px 0;color:#5a3d22;font-size:.94rem}
+  .privacy code{background:#eef4f9;border:1px solid var(--line);padding:1px 6px;border-radius:4px;font-size:.88em;overflow-wrap:anywhere}
+  .meta{font-size:.9rem;color:var(--muted)}
+  .meta strong{color:#17283b}
+
+  footer{border-top:1px solid var(--line);background:#fff;padding:30px 0 40px;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--accent2)}
+  .fnote{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="brand" href="#top">Race<span>Est</span></a>
+    <a class="link" href="#overview">Overview</a>
+    <a class="link" href="#screenshots">Screenshots</a>
+    <a class="link" href="#editions">Editions</a>
+    <a class="link" href="#privacy">Privacy Policy</a>
+    <a class="link" href="#support">Support</a>
+  </nav>
+</header>
+
+<div class="hero" id="top">
+  <img class="bg" src="images/hero.png" alt="RaceEst: 3D Car Racing key art">
+  <div class="veil"></div>
+  <div class="inner">
+    <h1>RaceEst: <em>3D Car Racing</em></h1>
+    <p class="tag">A fast, colorful arcade racer — buy and tune a full garage of cars, tear through sprint and drift tracks across three environments, collect coins and daily rewards, and race to your own songs with MY MUSIC.</p>
+    <div class="btns">
+      <a class="btn primary" href="ms-windows-store://pdp/?ProductId=9NC8P7KC8CPS">Get on Microsoft Store<small>Windows 10/11 · paid · ad-free</small></a>
+      <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.robosimunomy.raceest">Get on Google Play<small>Android · free with ads</small></a>
+    </div>
+  </div>
+</div>
+
+<section id="overview"><div class="wrap">
+  <h2>Overview</h2>
+  <p class="lead">RaceEst: 3D Car Racing is a fast, colorful arcade racer built for quick sessions and long collection sessions alike. Every feature works right out of the box — the Microsoft Store edition is the <strong>premium, ad-free release</strong>: no banners, no interstitials, no rewarded ads.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Garage &amp; Cars</h3>
+      <ul>
+        <li>Collect and buy cars with in-game coins, from beginner runs to tuned machines</li>
+        <li>Upgrade engine, handling, nitros and more — every stat changes how the car drives</li>
+        <li>Browse your collection in a clean 3D showroom</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Racing</h3>
+      <ul>
+        <li>Sprint and drift game modes across three environments</li>
+        <li>Assist-friendly arcade physics: easy to start, satisfying to master</li>
+        <li>Game-over second chance, distance and drift scoring, coin payouts</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Progression</h3>
+      <ul>
+        <li>Coin wallet with daily rewards, milestone bonuses and achievement payouts</li>
+        <li>Persistent saves: your garage, coins and settings are always there</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>MY MUSIC</h3>
+      <ul>
+        <li>Load a song or video from your device and race to your own soundtrack</li>
+        <li>Supported: mp3, wav, ogg, m4a, aac, flac and common video formats</li>
+        <li>On Windows it opens the native file picker; the file never leaves your device</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="screenshots" style="background:#eef4f9;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <figure><img src="images/shot_01_menu.png" alt="Main menu and garage"><figcaption>Main menu &amp; garage</figcaption></figure>
+    <figure><img src="images/shot_04_car_collection.png" alt="Car collection"><figcaption>Car collection &amp; upgrades</figcaption></figure>
+    <figure><img src="images/shot_06_gameplay.png" alt="Gameplay"><figcaption>Sprint racing</figcaption></figure>
+    <figure><img src="images/shot_07_gameover.png" alt="Game over screen"><figcaption>Results &amp; coin payouts</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="editions"><div class="wrap">
+  <h2>Editions</h2>
+  <div class="editions">
+    <div class="edition hi">
+      <span class="pill">Recommended</span>
+      <h3>Windows — Microsoft Store</h3>
+      <div class="price">Paid · one-time</div>
+      <ul>
+        <li><strong>Zero advertising</strong> of any kind — no banners, no interstitials, no rewarded videos</li>
+        <li>All gameplay features included in your purchase</li>
+        <li>Native Windows file dialog for MY MUSIC</li>
+        <li>Windows 10 / 11, x64</li>
+      </ul>
+      <a class="btn primary" href="ms-windows-store://pdp/?ProductId=9NC8P7KC8CPS">View in Store</a>
+    </div>
+    <div class="edition">
+      <span class="pill">Android</span>
+      <h3>Android — Google Play</h3>
+      <div class="price">Free · with ads</div>
+      <ul>
+        <li>Same game, same progression, free to install</li>
+        <li>Contains ads (AdMob / Unity Ads) with consent controls</li>
+        <li>Optional rewarded ads grant bonus coins</li>
+      </ul>
+      <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.robosimunomy.raceest">View in Google Play</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="privacy" style="background:#eef4f9;border-top:1px solid var(--line)"><div class="wrap">
+  <h2>Privacy Policy</h2>
+  <div class="privacy">
+
+    <p class="meta"><strong>Game:</strong> RaceEst: 3D Car Racing<br>
+       <strong>Packages:</strong> <code>com.robosimunomy.raceest</code> (Android) · <code>RoboSimunomy.RaceEst3DCarRacing</code> (Windows)<br>
+       <strong>Publisher / data controller:</strong> ROBOSIMUNOMY<br>
+       <strong>Effective date:</strong> 2026-12-16<br>
+       <strong>Last reviewed:</strong> 2026-12-31 (version 2.0.0 — added "MY MUSIC"; Microsoft Store edition documented)<br>
+       <strong>Also hosted at:</strong> <a href="https://robosimunomy.github.io/apps_privacy_policy/raceest_privacypolicy.html">robosimunomy.github.io/apps_privacy_policy/raceest_privacypolicy.html</a></p>
+
+    <p class="notice"><strong>Editions matter for advertising.</strong> The <strong>Microsoft Store (Windows) edition</strong> ships with advertising <strong>disabled</strong> (built with the <code>NO_ADS</code> configuration): it makes <strong>no advertising requests, shows no ads, and initialises no advertising SDK</strong>. The <strong>Android (Google Play) edition</strong> contains third-party advertising as described in section 3. Everything else in this policy applies to both editions.</p>
+
+    <h3>1. Summary</h3>
+    <p>RaceEst is a single-player, offline racing game. It has <strong>no account system and no publisher-operated server</strong>: your progress is stored on your own device.</p>
+    <p>The Android edition <strong>does</strong> contain third-party advertising. Because of that, advertising SDKs process certain device and advertising information on your device and send it to Google and Unity in order to serve, measure and secure ads. This policy explains exactly that.</p>
+
+    <h3>2. Information the game stores on your device</h3>
+    <p>All game progress is written to Unity <code>PlayerPrefs</code> on your device only. It is never uploaded by the game itself.</p>
+    <table>
+      <tr><th>Stored item</th><th>Purpose</th></tr>
+      <tr><td>Coin balance (wallet) and lifetime coin total</td><td>Game economy</td></tr>
+      <tr><td>Best score, best distance, records per track</td><td>Leaderboard / progression</td></tr>
+      <tr><td>Owned cars and owned tracks</td><td>Progression</td></tr>
+      <tr><td>Selected car and selected track</td><td>Resume where you left off</td></tr>
+      <tr><td>Race statistics (checkpoints, finishes)</td><td>Progression</td></tr>
+      <tr><td>Music / SFX / master volume, UI scale, steering and speed settings</td><td>Your preferences</td></tr>
+      <tr><td>Daily reward state</td><td>Prevents claiming the same daily reward twice</td></tr>
+      <tr><td>Ad consent state (Android only)</td><td>Remembers whether you answered the advertising consent form</td></tr>
+      <tr><td>Save schema version</td><td>Migrates older saves forward</td></tr>
+      <tr><td>Path and file name of an audio/video file <strong>you chose</strong> for MY MUSIC</td><td>Plays your own music (see below)</td></tr>
+    </table>
+    <p><strong>Storage keys used:</strong> <code>CRP_SaveData_v1</code> (primary versioned JSON blob) plus the legacy keys <code>BankBalance</code>, <code>myCarNo</code>, <code>CarStatus01</code>, <code>CarStatus02</code>, <code>CarStatus03</code>.</p>
+    <p><strong>Where it lives:</strong> on your device only. It is removed if you clear the app's storage or uninstall the game.</p>
+
+    <h3>Files you choose for "MY MUSIC" (added in version 2.0.0)</h3>
+    <p>Version 2 lets you pick one of <strong>your own</strong> audio or video files and use it as the game's soundtrack. The game handles that file like this:</p>
+    <ul>
+      <li>The <strong>system file picker</strong> opens (Android storage picker on mobile, the native Windows file dialog on Windows). The game never browses your files by itself and never asks for storage permission — you choose the file, and only that file.</li>
+      <li>The chosen file is <strong>kept on your device</strong> so it keeps playing after the app is closed or updated. It is read <strong>locally on your device</strong> to play the music.</li>
+      <li><strong>It is never uploaded, never sent to the publisher, and never sent to any advertising or analytics provider.</strong> No advertising SDK has access to it.</li>
+      <li>If the file is a <strong>video</strong>, only its <strong>sound</strong> plays — no picture is shown.</li>
+      <li>The file stays on your device until you pick a different one or clear the app's data / uninstall the game. Clearing the app's data removes it and the game falls back to its built-in music.</li>
+    </ul>
+    <p>Because the picker uses Android's <em>Storage Access Framework</em> (<code>ACTION_OPEN_DOCUMENT</code>), <strong>no storage permission is requested</strong>: the system picker does the browsing and grants access only to the single file you select.</p>
+    <p><strong>Resetting your progress:</strong> Settings → <strong>RESET</strong> clears the wallet, car and track ownership (Car 1 and Drift Track remain free), records and daily-reward state. Clearing it does not delete data already held by an advertising provider.</p>
+
+    <h3>3. Advertising and third-party services</h3>
+    <p><strong>Microsoft Store (Windows) edition:</strong> advertising is compiled out of the running behaviour — the build initialises no ad SDK, requests no ads and displays none. Reward buttons remain visible and simply inform you that ads are not available in this version.</p>
+    <p><strong>Android (Google Play) edition</strong> — the shipping build contains the following advertising components:</p>
+    <table>
+      <tr><th>Component</th><th>Version in this build</th><th>Role</th></tr>
+      <tr><td>Google Mobile Ads SDK (AdMob)</td><td>play-services-ads 25.5.0 (Google Mobile Ads Unity Plugin 11.6.0)</td><td>Central ad request system</td></tr>
+      <tr><td>Google User Messaging Platform (UMP)</td><td>4.0.0</td><td>Consent collection and privacy options</td></tr>
+      <tr><td>Unity Ads SDK</td><td>4.21.0, reached <strong>only</strong> through the AdMob mediation adapter</td><td>Mediated ad network</td></tr>
+      <tr><td>Unity Ads AdMob mediation adapter</td><td><code>com.google.ads.mediation:unity</code> 4.21.0.0</td><td>Bidding mediation</td></tr>
+    </table>
+    <p>AdMob is the only ad request system in the Android game. Unity Ads is never initialised directly by the game; it is reached through Google's official mediation adapter.</p>
+
+    <h3>Information advertising SDKs may process (Android edition)</h3>
+    <p>Depending on your region, consent choices and the ads that are shown, these SDKs may process:</p>
+    <ul>
+      <li><strong>Advertising ID</strong> (Google Advertising ID / AAID) and other device or advertising identifiers where the platform allows</li>
+      <li><strong>IP address</strong>, from which approximate region or city may be derived</li>
+      <li><strong>Device and system information</strong> — device model, operating system version, language, screen metrics, carrier</li>
+      <li><strong>Application information</strong> — package name, app version</li>
+      <li><strong>Ad events</strong> — impressions, clicks, whether an ad was watched to the end, video completion, reward fulfilment</li>
+      <li><strong>Diagnostic and security data</strong> — SDK version, error and crash signals, fraud-prevention and invalid-traffic signals</li>
+      <li><strong>Approximate (coarse) location</strong> derived from IP address. The game does not request or use precise GPS location, and the location permission is not requested.</li>
+    </ul>
+    <p>Google and Unity process this information under their own privacy policies and terms:</p>
+    <ul>
+      <li>Google Privacy &amp; Terms: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+      <li>Unity Privacy Policy: <a href="https://unity.com/legal/engineering-privacy-policy">unity.com/legal/engineering-privacy-policy</a></li>
+    </ul>
+    <p>The publisher does not receive raw device identifiers from these SDKs and does not build advertising profiles itself.</p>
+
+    <h3>Other installed packages</h3>
+    <p><code>com.unity.purchasing</code> (4.15.0) and <code>com.unity.analytics</code> (3.8.2) are present in the project's package manifest. <strong>The game code contains no in-app purchase flow and no analytics event calls</strong>, and neither service is initialised by the game. If either becomes active in a later release, this policy will be updated before that release ships.</p>
+
+    <h3>4. Why this information is used</h3>
+    <ul>
+      <li><strong>Local save data</strong> — to resume your progress and remember your settings.</li>
+      <li><strong>Advertising data</strong> (Android edition) — to request and serve ads, cap how often the same ad is shown, measure whether an ad was actually watched before a reward is paid, report to the ad network, prevent fraud and invalid traffic, and comply with legal requirements.</li>
+      <li><strong>Consent records</strong> (Android edition) — to remember the choice you made in the consent form and to show ads that are permitted in your region.</li>
+    </ul>
+    <p>The publisher does not use your local save data to identify you, and does not sell personal information.</p>
+
+    <h3>5. Consent, your choices and privacy options</h3>
+    <p><strong>Microsoft Store edition:</strong> no advertising takes place, so no advertising consent is requested and no advertising identifier is read.</p>
+    <p><strong>Where consent applies (EEA, UK and Switzerland), Android edition:</strong> before any advertising request is made, the game asks Google's User Messaging Platform (UMP) whether a consent form is required for your region. If it is, the form is shown. Advertising is not requested until the SDK reports that ads may be requested.</p>
+    <p><strong>Changing your choice later:</strong> open <strong>Settings → PRIVACY &amp; AD CHOICES</strong> at any time. This reopens the privacy options form so you can withdraw or change your consent for personalised advertising.</p>
+    <p><strong>Other controls:</strong></p>
+    <ul>
+      <li><strong>Android settings → Ads</strong> — reset or opt out of the Advertising ID.</li>
+      <li><strong>Google's "My Ad Center"</strong> and <strong>Unity's ad settings</strong> control personalised ads from those companies.</li>
+      <li><strong>Turning ads off entirely:</strong> the Android game does not currently expose an in-game "remove ads" switch. The only supported way to stop ad requests is to deny consent where a consent form is offered, or to play offline — or play the ad-free Microsoft Store edition.</li>
+    </ul>
+
+    <h3>6. Children</h3>
+    <p>The game is intended for a general audience. The publisher has <strong>not</strong> declared the app as child-directed in AdMob, and <code>TagForUnderAgeOfConsent</code> is set to <code>false</code>.</p>
+    <p>If you believe a child has provided personal information through a third-party advertising SDK, contact the publisher using the details below and we will work with the relevant provider to remove it.</p>
+    <p>Parents who want to prevent any advertising activity can disable network access for the app, remove the app, or use the ad-free Microsoft Store edition.</p>
+
+    <h3>7. Data retention</h3>
+    <ul>
+      <li><strong>Local save data</strong> stays on your device until you reset it, clear the app storage, or uninstall the game.</li>
+      <li><strong>A file you chose for MY MUSIC</strong> is kept in the game's private storage until you pick a different file or clear the app's data / uninstall the game. It is never copied anywhere else.</li>
+      <li><strong>Advertising data</strong> is retained by Google and Unity according to their own retention schedules. The publisher does not control that retention and does not hold a copy of it. No advertising data is created by the Microsoft Store edition.</li>
+      <li><strong>Consent state</strong> is stored locally and cleared with the rest of the save data.</li>
+    </ul>
+
+    <h3>8. Security</h3>
+    <p>Game progress is stored in plain text in <code>PlayerPrefs</code> on your device. It is not cryptographically signed, so on a rooted or developer device it can be edited. It contains no credentials, no personal details and no payment information.</p>
+
+    <h3>9. Changes to this policy</h3>
+    <p>This policy will be updated when the advertising SDK set, the data collected, or the publisher details change. The effective date at the top will be revised at the same time.</p>
+    <p><strong>Revision history:</strong> 2026-12-16 — first published policy (version 1.0.0). 2026-12-24 — added the <strong>MY MUSIC</strong> feature description (version 2.0.0). 2026-12-31 — documented the <strong>Microsoft Store (Windows) ad-free edition</strong> and its package identity.</p>
+
+    <h3>10. Contact</h3>
+    <p><strong>Publisher:</strong> ROBOSIMUNOMY<br>
+       <strong>Support / privacy contact:</strong> robosimunomy@gmail.com (primary) · abubakkar.emon11@gmail.com (alternate)<br>
+       <strong>Website:</strong> <a href="https://robosimunomy.github.io">https://robosimunomy.github.io</a></p>
+    <p>Requests about data held by an advertising provider should be sent to that provider directly — see the links in section 3.</p>
+
+    <h3>11. Verification note</h3>
+    <p>This policy was written against the SDK versions and the code paths actually present in the project on 2026-12-14, re-verified against the shipped Android release build on 2026-12-16, and against the Microsoft Store Windows build on 2026-12-31 (advertising disabled, no ad SDK initialised at runtime). It has <strong>not</strong> been reviewed by a lawyer.</p>
+
+  </div>
+</div></section>
+
+<section id="support"><div class="wrap">
+  <h2>Support &amp; Contact</h2>
+  <p class="lead">Questions, bugs or privacy requests — email <a href="mailto:robosimunomy@gmail.com">robosimunomy@gmail.com</a>. We usually reply within a few days.</p>
+  <div class="grid">
+    <div class="card"><h3>Publisher</h3><p>ROBOSIMUNOMY<br>Dhaka, Bangladesh — remote-first</p></div>
+    <div class="card"><h3>Google Play</h3><p><a href="https://play.google.com/store/apps/details?id=com.robosimunomy.raceest">RaceEst on Google Play</a></p></div>
+    <div class="card"><h3>Microsoft Store</h3><p>RaceEst: 3D Car Racing · Store product <code style="background:#eef4f9;border:1px solid var(--line);padding:1px 6px;border-radius:4px">9NC8P7KC8CPS</code></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap fnote">
+  <div>© 2026 ROBOSIMUNOMY · <a href="https://robosimunomy.github.io">robosimunomy.github.io</a></div>
+  <div><a href="#privacy">Privacy Policy</a> · <a href="https://robosimunomy.github.io/apps_privacy_policy/raceest_privacypolicy.html">Standalone privacy policy</a></div>
+</div></footer>
+
+</body>
+</html>
