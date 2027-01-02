@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CloudGally is an Android gallery and file manager for Google Drive and user-selected phone storage.">
+  <link rel="canonical" href="https://robosimunomy.github.io/cloudgally.html">
+  <title>CloudGally - Android Gallery and Google Drive</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f4f7fb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    main {
+      width: min(100% - 2rem, 760px);
+      margin: 0 auto;
+      padding: 4rem 0;
+    }
+    .card {
+      padding: clamp(1.5rem, 5vw, 3rem);
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1.25rem;
+      box-shadow: 0 1rem 3rem rgb(23 32 51 / 8%);
+    }
+    .eyebrow {
+      margin: 0 0 .75rem;
+      color: #5265c5;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2.25rem, 8vw, 3.5rem); line-height: 1.1; }
+    .summary { margin: 1.25rem 0 2rem; color: #485268; font-size: 1.1rem; line-height: 1.75; }
+    h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+    .developer { margin: 0; line-height: 1.8; }
+    a { color: #4054bd; text-underline-offset: .2em; }
+    a:hover { color: #283b9a; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem 1.5rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    footer { margin-top: 1.5rem; color: #697386; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="card">
+      <p class="eyebrow">Android app</p>
+      <h1>CloudGally</h1>
+      <p class="summary">
+        CloudGally brings your gallery and files together. Browse photos and
+        videos in Google Drive and user-selected phone storage, upload files or
+        folders, and copy or move items between your phone and Drive.
+      </p>
+
+      <section aria-labelledby="developer-heading">
+        <h2 id="developer-heading">Developer</h2>
+        <p class="developer">
+          RoboSimunomy<br>
+          <a href="mailto:robosimunomy@gmail.com">robosimunomy@gmail.com</a>
+        </p>
+      </section>
+
+      <nav class="links" aria-label="Policies">
+        <a href="https://robosimunomy.github.io/apps_privacy_policy/cloud_gallery_privacy_policy.html">Privacy Policy</a>
+        <a href="https://robosimunomy.github.io/terms_service/terms_service_cloud_gallery.html">Terms of Service</a>
+      </nav>
+    </article>
+    <footer>CloudGally · RoboSimunomy</footer>
+  </main>
+</body>
+</html>
