@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CloudGally privacy policy">
+  <title>CloudGally Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; line-height: 1.65; }
+    h1, h2 { line-height: 1.25; }
+    .draft { border: 1px solid #b7791f; border-radius: .5rem; padding: 1rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #8886; padding: .6rem; text-align: left; vertical-align: top; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CloudGally Privacy Policy</h1>
+    <p><strong>Effective date:</strong> January 2, 2027</p>
+    <p><strong>App version covered:</strong> CloudGally 2.0 and later versions that do not replace this policy.</p>
+    <div class="draft">
+      <strong>Publication checklist:</strong> This policy describes the current app implementation.
+      Before public release, replace <code>[PRIVACY CONTACT EMAIL]</code> with a monitored address,
+      confirm the publisher's legal name and jurisdiction, review the policy for applicable law,
+      and publish it at a stable public HTTPS URL.
+    </div>
+
+    <h2>1. Who operates CloudGally</h2>
+    <p>
+      CloudGally is published under the developer name <strong>RoboSimunomy</strong>
+      (the “publisher,” “we,” or “us”). The current app communicates with Google
+      services directly and does not implement a publisher-operated server for
+      storing gallery files.
+    </p>
+
+    <h2>2. Information the app accesses</h2>
+    <ul>
+      <li>
+        <strong>Google account and Drive information:</strong> When you connect
+        Google, CloudGally requests the OAuth scope
+        <code>https://www.googleapis.com/auth/drive</code>. The app reads Drive
+        file names, identifiers, MIME types, sizes, modification times,
+        thumbnails, folder relationships, storage quota, and account display
+        name/email as needed for the screens and actions you use. The full
+        <code>drive</code> scope can authorize access to all Drive files
+        available to that Google account, not only files created by CloudGally.
+      </li>
+      <li>
+        <strong>File contents:</strong> CloudGally reads a file when you view,
+        share, download, copy, move, or upload it. A user-selected folder upload
+        recursively reads files in that folder and its subfolders.
+      </li>
+      <li>
+        <strong>Phone media:</strong> If you grant Android media permission, the
+        app queries MediaStore for image/video names, MIME types, sizes, dates,
+        and content URIs to show the gallery or run automatic backup.
+      </li>
+      <li>
+        <strong>User-selected storage:</strong> Android's system picker grants
+        access to the individual files or folder tree that you select. The app
+        stores a selected Phone storage tree URI in local preferences so you can
+        return to that folder.
+      </li>
+      <li>
+        <strong>App preferences:</strong> The app stores its theme, a connected
+        state, automatic-backup and Wi-Fi-only settings, selected folder URI,
+        and local duplicate-check values.
+      </li>
+    </ul>
+
+    <h2>3. Android permissions and user control</h2>
+    <table>
+      <thead>
+        <tr><th>Permission/access</th><th>Why it is used</th><th>Your control</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>INTERNET</code></td>
+          <td>Google sign-in, Drive API calls, thumbnails, transfers, and token revocation.</td>
+          <td>Required for cloud features; it is a normal Android permission.</td>
+        </tr>
+        <tr>
+          <td><code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, and Android 14+ <code>READ_MEDIA_VISUAL_USER_SELECTED</code></td>
+          <td>Show local media and perform optional new-photo/video backup.</td>
+          <td>Grant or deny through Android's runtime permission dialog and app settings. Selected-media access may show only the items you select.</td>
+        </tr>
+        <tr>
+          <td><code>READ_EXTERNAL_STORAGE</code> on Android 12L and earlier</td>
+          <td>Read local image/video MediaStore entries on older Android versions.</td>
+          <td>Grant or deny through Android's runtime permission dialog and app settings.</td>
+        </tr>
+        <tr>
+          <td>Android Storage Access Framework URI grants</td>
+          <td>Read chosen files/folders for manual upload and browse chosen phone folders.</td>
+          <td>You select each file or folder in the system picker. This is not broad all-files access.</td>
+        </tr>
+        <tr>
+          <td><code>ACCESS_NETWORK_STATE</code>, <code>WAKE_LOCK</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>FOREGROUND_SERVICE</code></td>
+          <td>Support WorkManager network constraints and eligible background work.</td>
+          <td>These are normal/system permissions; Android does not show a media-style runtime prompt for them.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      CloudGally does not declare camera, microphone, contacts, location, or
+      <code>MANAGE_EXTERNAL_STORAGE</code> access. The Google Drive
+      DocumentsProvider is separately protected by Android's system
+      <code>MANAGE_DOCUMENTS</code> permission; CloudGally does not ask the user
+      to grant that permission.
+    </p>
+
+    <h2>4. How information is used</h2>
+    <ul>
+      <li>To sign in and show the Google Drive account, quota, folders, and files.</li>
+      <li>To render image/video galleries and open selected media.</li>
+      <li>To perform the file transfer the user requested.</li>
+      <li>To run optional background backup when the user enables it.</li>
+      <li>To remember user-selected appearance, folder, and backup preferences.</li>
+    </ul>
+    <p>
+      Manual <strong>Copy</strong> leaves the phone source unchanged. Manual
+      <strong>Move</strong> uploads first and then asks Android's storage
+      provider to delete the source. If a transfer fails, it may be partially
+      present in Drive; the app reports the error and the user should inspect
+      the destination before retrying. Automatic backup uploads new images and
+      videos to a <code>CloudGally</code> folder in My Drive when enabled.
+    </p>
+
+    <h2>5. Where information goes and who receives it</h2>
+    <ul>
+      <li>
+        <strong>Google:</strong> Google Identity, Google Play services, and
+        Google Drive API receive authentication requests, Drive metadata
+        requests, and file bytes needed to perform your chosen cloud actions.
+        Google processes this information under its own privacy policy and
+        terms.
+      </li>
+      <li>
+        <strong>Android and selected apps:</strong> The app uses Android media
+        and document providers for local access. If you choose Share, Android
+        sends the selected item to the app you choose in the system share
+        sheet.
+      </li>
+    </ul>
+    <p>
+      The app source does not implement a publisher-operated analytics,
+      advertising, or file-storage backend. The publisher does not receive
+      Drive files through a CloudGally server. Google account data and files
+      remain subject to Google's services and settings.
+    </p>
+
+    <h2>6. Local storage and retention</h2>
+    <p>
+      CloudGally stores preferences locally. Some transfers use temporary files
+      in app-private cache; files opened from another app for automatic backup
+      may remain in app-private storage until background processing succeeds.
+      The Settings **Clear cache** action removes the app's share-cache
+      directory. Android application backup is disabled in the current
+      manifest.
+    </p>
+    <p>
+      Files uploaded to Drive remain in the user's Google account until the
+      user deletes them there. CloudGally does not automatically remove files
+      uploaded by Copy or automatic backup. A Move operation removes the local
+      source only after its upload succeeds and Android permits deletion.
+      Disconnecting the account stops CloudGally's account use and automatic
+      backup but does not delete existing Drive content.
+    </p>
+
+    <h2>7. Security</h2>
+    <p>
+      CloudGally sends Google API traffic over HTTPS. The source code does not
+      contain an OAuth client secret, and access tokens are obtained through
+      Google Play services rather than stored in the app's preferences. No
+      method of electronic storage or transmission is guaranteed to be
+      completely secure. Protect your Android device and Google account, and
+      verify important transfers in Drive.
+    </p>
+
+    <h2>8. Your choices</h2>
+    <ul>
+      <li>Deny or revoke Android media permissions in Android app settings.</li>
+      <li>Select only the files/folders you want the app to access.</li>
+      <li>Turn off automatic backup in CloudGally Settings.</li>
+      <li>Use CloudGally Settings to disconnect; you can also remove CloudGally access from your Google Account security settings.</li>
+      <li>Delete cloud copies from Google Drive. Disconnecting CloudGally does not delete them.</li>
+      <li>Uninstalling the app removes its local app data and its app-held URI grants, but does not remove files already in Drive.</li>
+    </ul>
+
+    <h2>9. Children</h2>
+    <p>
+      CloudGally is a general-purpose file and gallery app, not designed to
+      collect information directly from children. Parents or guardians should
+      supervise a child's Google account and any media uploads, as required by
+      applicable law.
+    </p>
+
+    <h2>10. Changes and contact</h2>
+    <p>
+      This policy may be updated when the app's data practices change. The
+      effective date above will be revised for material updates. For privacy
+      questions or requests, contact:
+    </p>
+    <p><strong>Publisher:</strong> RoboSimunomy<br>
+       <strong>Privacy contact:</strong> [PRIVACY CONTACT EMAIL]<br>
+       <strong>Country/region:</strong> [PUBLISHER COUNTRY OR REGION]</p>
+    <p>
+      Before publishing, replace all bracketed contact/jurisdiction fields and
+      obtain any review required for your distribution region. Google may
+      require OAuth verification and additional security assessment for the
+      restricted Drive scope.
+    </p>
+  </main>
+</body>
+</html>
